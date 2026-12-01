@@ -1,26 +1,120 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EswaTrade</title>
-  <style>
-    body { margin: 0; font-family: Arial, sans-serif; background: #F4F5F7; color: #111111; }
-    header { background: #1F4FA3; color: white; padding: 16px; font-size: 22px; font-weight: bold; }
-    header span { color: #FFD400; }
-    main { padding: 16px; }
-    button { background: #FFD400; border: none; min-height: 48px; width: 100%;
-             font-size: 16px; font-weight: bold; border-radius: 8px; margin-bottom: 12px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EswaTrade Sign in</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #F4F5F7;
+  color: #111111;
+}
+header {
+  background: #1F4FA3;
+  color: white;
+  padding: 16px;
+  font-size: 28px;
+  font-weight: bold;
+}
+header span { color: #FFD400; }
+main { padding: 20px; }
+input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  margin-bottom: 12px;
+  font-size: 16px;
+}
+button {
+  background: #FFD400;
+  border: none;
+  width: 100%;
+  min-height: 48px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+}
+.light { background: white; border: 1px solid #ccc; }
+#message { overflow-wrap: anywhere; }
+</style>
 </head>
 <body>
-  <header>Eswa<span>Trade</span></header>
-  <main>
-    <p>Welcome to Eswatini Market</p>
-    <button>Events</button>
-    <button>Jobs</button>
-    <button>Services</button>
-    <button>Products</button>
-  </main>
+
+<header>Eswa<span>Trade</span></header>
+
+<main>
+<h2>Sign in</h2>
+
+<input id="email" type="email" placeholder="Email address">
+<input id="password" type="password" placeholder="Password">
+
+<button id="login">Sign in</button>
+<button class="light" id="register">Create account</button>
+<button class="light" id="reset">Forgot password?</button>
+<button class="light" onclick="location.href='index.html'">
+Back to home
+</button>
+
+<p id="message"></p>
+</main>
+
+<script type="module">
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+ getAuth,
+ signInWithEmailAndPassword,
+ createUserWithEmailAndPassword,
+ sendPasswordResetEmail
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import { firebaseConfig } from "./firebase-config.js";
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const email = document.getElementById("email");
+const password = document.getElementById("password");
+const message = document.getElementById("message");
+
+document.getElementById("login").onclick = async () => {
+  try {
+    await signInWithEmailAndPassword(
+      auth, email.value.trim(), password.value
+    );
+    message.textContent = "Sign in successful!";
+    location.href = "index.html";
+  } catch (error) {
+    message.textContent = error.message;
+  }
+};
+
+document.getElementById("register").onclick = async () => {
+  try {
+    await createUserWithEmailAndPassword(
+      auth, email.value.trim(), password.value
+    );
+    message.textContent = "Account created successfully!";
+    location.href = "index.html";
+  } catch (error) {
+    message.textContent = error.message;
+  }
+};
+
+document.getElementById("reset").onclick = async () => {
+  try {
+    await sendPasswordResetEmail(auth, email.value.trim());
+    message.textContent = "Password reset email sent!";
+  } catch (error) {
+    message.textContent = error.message;
+  }
+};
+</script>
+
 </body>
 </html>
