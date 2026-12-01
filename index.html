@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EswaTrade</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; font-family: Inter, Arial, sans-serif; background: #F4F5F7; color: #111111; }
+    header { background: #1F4FA3; color: white; padding: 16px; font-family: 'Barlow Condensed', sans-serif; font-size: 28px; }
+    header span { color: #FFD400; }
+    main { padding: 16px; }
+    button { background: #FFD400; border: none; min-height: 48px; width: 100%;
+             font-size: 16px; font-weight: 600; border-radius: 8px; margin-bottom: 12px; }
+    button.light { background: white; border: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+  <header>Eswa<span>Trade</span></header>
+  <main>
+    <p id="welcome">Welcome to Eswatini Market</p>
+    <button id="authBtn" class="light">Sign in</button>
+    <button onclick="location.href='listings.html'">Events</button>
+    <button onclick="location.href='listings.html'">Jobs</button>
+    <button onclick="location.href='listings.html'">Services</button>
+    <button onclick="location.href='listings.html'">Products</button>
+  </main>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut }
+      from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { firebaseConfig } from "./firebase-config.js";
+
+    const auth = getAuth(initializeApp(firebaseConfig));
+    const btn = document.getElementById("authBtn");
+    const welcome = document.getElementById("welcome");
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        welcome.textContent = "Signed in as " + user.email;
+        btn.textContent = "Sign out";
+        btn.onclick = () => signOut(auth);
+      } else {
+        welcome.textContent = "Welcome to Eswatini Market";
+        btn.textContent = "Sign in";
+        btn.onclick = () => { location.href = "signin.html"; };
+      }
+    });
+  </script>
+</body>
+</html>
