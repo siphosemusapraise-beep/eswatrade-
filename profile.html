@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your profile - EswaTrade</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; font-family: Inter, Arial, sans-serif; background: #F4F5F7; color: #111111; }
+    header { background: #1F4FA3; color: white; padding: 16px; font-family: 'Barlow Condensed', sans-serif; font-size: 28px; }
+    header span { color: #FFD400; }
+    main { padding: 16px; max-width: 360px; margin: 0 auto; }
+    label { display: block; font-weight: 600; margin: 12px 0 4px; }
+    input, select { width: 100%; box-sizing: border-box; min-height: 48px; font-size: 16px; padding: 0 12px;
+                    border: 1px solid #ccc; border-radius: 8px; background: white; }
+    .check { display: flex; gap: 8px; align-items: center; font-size: 14px; margin-top: 16px; }
+    button { width: 100%; min-height: 48px; border: none; border-radius: 8px; background: #FFD400;
+             font-size: 16px; font-weight: 600; margin-top: 20px; }
+    #msg { color: #B8202A; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header>Eswa<span>Trade</span></header>
+  <main>
+    <h2>Your profile</h2>
+    <label for="name">Full name</label>
+    <input id="name" type="text">
+    <label for="town">Town</label>
+    <input id="town" type="text">
+    <label for="type">Account type</label>
+    <select id="type">
+      <option>Individual</option>
+      <option>Company</option>
+      <option>School</option>
+      <option>Organisation</option>
+    </select>
+    <label for="phone">Phone (optional)</label>
+    <input id="phone" type="tel">
+    <label class="check"><input id="terms" type="checkbox" style="width:auto;min-height:auto"> I agree to the terms and privacy policy</label>
+    <button id="save">Save and continue</button>
+    <p id="msg"></p>
+  </main>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, onAuthStateChanged }
+      from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, setDoc, serverTimestamp }
+      from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { firebaseConfig } from "./firebase-config.js";
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const $ = (id) => document.getElementById(id);
+
+    let currentUser = null;
+    onAuthStateChanged(auth, (user) => {
+      if (!user) { location.href = "signin.html"; return; }
+      currentUser = user;
+    });
+
+    $("save").onclick = async () => {
+      if (!$("name").value.trim() || !$("town").value.trim()) {
+        $("msg").textContent = "Please enter your name and town.";
+        return;
+      }
+      if (!$("terms").checked) {
+        $("msg").textContent = "Please tick the terms box to continue.";
+        return;
+      }
+      try {
+        await setDoc(doc(db, "users", currentUser.uid), {
+          email: currentUser.email,
+          fullName: $("name").value.trim(),
+          town: $("town").value.trim(),
+          accountType: $("type").value,
+          phone: $("phone").value.trim(),
+          role: "user",
+          termsAcceptedAt: serverTimestamp(),
+          createdAt: serverTimestamp()
+        });
+        location.href = "index.html";
+      } catch (err) {
+        $("msg").textContent = "Problem: " + err.code;
+      }
+    };
+  </script>
+</body>
+</html>
