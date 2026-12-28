@@ -1,34 +1,269 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sign in - EswaTrade</title>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-  <style>
-    body { margin: 0; font-family: Inter, Arial, sans-serif; background: #F4F5F7; color: #111111; }
-    header { background: #1F4FA3; color: white; padding: 16px; font-family: 'Barlow Condensed', sans-serif; font-size: 28px; }
-    header span { color: #FFD400; }
-    main { padding: 16px; max-width: 360px; margin: 0 auto; }
-    .note { font-size: 14px; margin-bottom: 16px; }
-    button { width: 100%; min-height: 48px; border: none; border-radius: 8px; font-size: 16px;
-             font-weight: 600; margin-bottom: 12px; background: white; color: #111111; border: 1px solid #ccc; }
-    button.main { background: #FFD400; border: none; }
-    .small { font-size: 12px; margin-top: 8px; }
-    a { color: #1F4FA3; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1F4FA3">
+<title>Explore | EswaTrade</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --blue:#1F4FA3;
+  --yellow:#FFD400;
+  --red:#B8202A;
+  --ink:#111111;
+  --light:#F4F5F7;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body {
+  font-family:Inter,sans-serif;
+  background:var(--light);
+  color:var(--ink);
+}
+header {
+  background:var(--blue);
+  color:white;
+  padding:16px;
+}
+.top {
+  max-width:1000px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo {
+  font-family:"Barlow Condensed",sans-serif;
+  font-size:28px;
+  font-weight:800;
+}
+.logo span { color:var(--yellow); }
+header a {
+  color:white;
+  text-decoration:none;
+  border:1px solid white;
+  padding:10px 14px;
+  border-radius:8px;
+  font-size:13px;
+}
+main {
+  max-width:1000px;
+  margin:auto;
+  padding:22px 15px 90px;
+}
+h1 {
+  font-family:"Barlow Condensed",sans-serif;
+  font-size:34px;
+  margin-bottom:8px;
+}
+.subtitle {
+  color:#666;
+  font-size:13px;
+  margin-bottom:22px;
+  line-height:1.6;
+}
+.search {
+  display:flex;
+  background:white;
+  border:1px solid #ddd;
+  border-radius:9px;
+  padding:5px;
+  margin-bottom:18px;
+}
+.search input {
+  flex:1;
+  min-width:0;
+  border:0;
+  outline:none;
+  padding:12px;
+  font-size:14px;
+}
+.search button {
+  border:0;
+  border-radius:7px;
+  background:var(--yellow);
+  padding:0 16px;
+  font-weight:700;
+}
+.filters {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-bottom:22px;
+}
+.filters select {
+  width:100%;
+  padding:13px 9px;
+  background:white;
+  border:1px solid #ddd;
+  border-radius:8px;
+  font-size:13px;
+}
+h2 {
+  font-family:"Barlow Condensed",sans-serif;
+  font-size:25px;
+  margin-bottom:14px;
+}
+.results {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.empty {
+  grid-column:1/-1;
+  background:white;
+  border:1px solid #ddd;
+  border-radius:12px;
+  text-align:center;
+  padding:35px 18px;
+}
+.empty div { font-size:40px; margin-bottom:12px; }
+.empty h3 { margin-bottom:10px; font-size:17px; }
+.empty p {
+  color:#666;
+  font-size:13px;
+  line-height:1.6;
+}
+.post {
+  display:inline-block;
+  margin-top:18px;
+  padding:14px 20px;
+  background:var(--blue);
+  color:white;
+  border-radius:8px;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:600;
+}
+footer {
+  background:var(--ink);
+  color:white;
+  padding:24px;
+  text-align:center;
+  font-size:12px;
+}
+footer a { color:var(--yellow); text-decoration:none; }
+@media(min-width:650px) {
+  .results { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .filters { grid-template-columns:repeat(3,1fr); }
+}
+</style>
 </head>
+
 <body>
-  <header>Eswa<span>Trade</span></header>
-  <main>
-    <h2>Sign in</h2>
-    <p class="note">Browsing is always free.</p>
-    <button class="main">Continue with Google</button>
-    <button>Continue with Apple</button>
-    <button>Continue with Facebook</button>
-    <button>Continue with email</button>
-    <button onclick="location.href='index.html'">Not now</button>
-    <p class="small">By continuing you agree to the <a href="#">terms</a> and <a href="#">privacy policy</a>.</p>
-  </main>
+<header>
+  <div class="top">
+    <div class="logo">ESWA<span>TRADE</span></div>
+    <a href="signin.html">Sign in</a>
+  </div>
+</header>
+
+<main>
+  <h1>Explore Eswatini</h1>
+  <p class="subtitle">
+    Discover products, opportunities, services and businesses
+    from across the Kingdom of Eswatini.
+  </p>
+
+  <form class="search" id="searchForm">
+    <input id="searchInput" type="search"
+      placeholder="Search products, jobs, services...">
+    <button type="submit">Search</button>
+  </form>
+
+  <div class="filters">
+    <select id="category">
+      <option value="">All categories</option>
+      <option>Products</option>
+      <option>Jobs</option>
+      <option>Careers</option>
+      <option>Services</option>
+      <option>Events</option>
+      <option>Businesses</option>
+      <option>Schools</option>
+      <option>Organisations</option>
+    </select>
+
+    <select id="town">
+      <option value="">All towns</option>
+      <option>Mbabane</option>
+      <option>Manzini</option>
+      <option>Matsapha</option>
+      <option>Ezulwini</option>
+      <option>Lobamba</option>
+      <option>Siteki</option>
+      <option>Big Bend</option>
+      <option>Nhlangano</option>
+      <option>Hlatikulu</option>
+      <option>Pigg's Peak</option>
+      <option>Malkerns</option>
+    </select>
+
+    <select id="sort">
+      <option value="newest">Newest first</option>
+      <option value="oldest">Oldest first</option>
+    </select>
+  </div>
+
+  <h2 id="heading">Latest listings</h2>
+
+  <section class="results" id="results">
+    <div class="empty">
+      <div>🔎</div>
+      <h3>No listings available yet</h3>
+      <p>
+        Listings published by EswaTrade members
+        will appear here. Check back soon!
+      </p>
+      <a class="post" href="signin.html">Sign in to get started</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="logo">ESWA<span>TRADE</span></div>
+  <p>Connecting emaSwati. Empowering opportunities.</p>
+  <p>Eswatini 🇸🇿 | © 2026 EswaTrade</p>
+  <p><a href="index.html">Back to Home</a></p>
+</footer>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+
+const category = document.getElementById("category");
+const town = document.getElementById("town");
+const searchInput = document.getElementById("searchInput");
+
+category.value = params.get("category") || "";
+town.value = params.get("town") || "";
+searchInput.value = params.get("search") || "";
+
+function updateResults() {
+  const selected = category.value;
+  const selectedTown = town.value;
+  const keyword = searchInput.value.trim();
+
+  const query = new URLSearchParams();
+
+  if (selected) query.set("category", selected);
+  if (selectedTown) query.set("town", selectedTown);
+  if (keyword) query.set("search", keyword);
+
+  document.getElementById("heading").textContent =
+    selected || "Latest listings";
+
+  history.replaceState(null, "", "listings.html?" + query.toString());
+}
+
+category.addEventListener("change", updateResults);
+town.addEventListener("change", updateResults);
+
+document.getElementById("searchForm").addEventListener("submit", e => {
+  e.preventDefault();
+  updateResults();
+});
+</script>
 </body>
 </html>
