@@ -1,51 +1,428 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EswaTrade</title>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1F4FA3">
+  <title>EswaTrade | Eswatini Marketplace</title>
+  <meta name="description" content="Discover products, jobs, events, services and businesses across Eswatini.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
-    body { margin: 0; font-family: Inter, Arial, sans-serif; background: #F4F5F7; color: #111111; }
-    header { background: #1F4FA3; color: white; padding: 16px; font-family: 'Barlow Condensed', sans-serif; font-size: 28px; }
-    header span { color: #FFD400; }
-    main { padding: 16px; }
-    button { background: #FFD400; border: none; min-height: 48px; width: 100%;
-             font-size: 16px; font-weight: 600; border-radius: 8px; margin-bottom: 12px; }
-    button.light { background: white; border: 1px solid #ccc; }
+    :root {
+      --blue: #1F4FA3;
+      --yellow: #FFD400;
+      --red: #B8202A;
+      --ink: #111111;
+      --light: #F4F5F7;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Inter, sans-serif;
+      background: var(--light);
+      color: var(--ink);
+    }
+
+    header {
+      background: var(--blue);
+      color: white;
+      padding: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .top {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 29px;
+      font-weight: 800;
+      color: white;
+    }
+
+    .logo span {
+      color: var(--yellow);
+    }
+
+    .account {
+      color: white;
+      text-decoration: none;
+      border: 1px solid white;
+      border-radius: 8px;
+      padding: 10px 13px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .hero {
+      background: var(--blue);
+      color: white;
+      padding: 35px 18px 40px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: clamp(35px, 8vw, 52px);
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 span {
+      color: var(--yellow);
+    }
+
+    .hero p {
+      font-size: 14px;
+      line-height: 1.7;
+      max-width: 500px;
+      margin: auto;
+      color: #e7edfa;
+    }
+
+    .search {
+      display: flex;
+      max-width: 620px;
+      margin: 22px auto 0;
+      background: white;
+      padding: 5px;
+      border-radius: 10px;
+    }
+
+    .search input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      outline: none;
+      padding: 12px;
+      font-size: 14px;
+    }
+
+    .search button {
+      border: 0;
+      background: var(--yellow);
+      color: var(--ink);
+      font-weight: 700;
+      padding: 0 16px;
+      border-radius: 7px;
+    }
+
+    main {
+      max-width: 1100px;
+      padding: 22px 15px 90px;
+      margin: auto;
+    }
+
+    .section-title {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 25px;
+      margin-bottom: 14px;
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .category {
+      background: white;
+      text-align: center;
+      border-radius: 12px;
+      padding: 17px 5px;
+      text-decoration: none;
+      color: var(--ink);
+      border: 1px solid #e5e5e5;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .category .emoji {
+      display: block;
+      font-size: 27px;
+      margin-bottom: 9px;
+    }
+
+    .category:active {
+      border-color: var(--blue);
+      background: #edf2fc;
+    }
+
+    .location {
+      background: white;
+      border-radius: 12px;
+      padding: 17px;
+      margin-bottom: 25px;
+      border: 1px solid #e5e5e5;
+    }
+
+    .location label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .location select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background: white;
+      font-size: 14px;
+    }
+
+    .feed {
+      background: white;
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+      text-align: center;
+      padding: 35px 18px;
+    }
+
+    .feed .empty-icon {
+      font-size: 40px;
+      margin-bottom: 12px;
+    }
+
+    .feed h3 {
+      font-size: 17px;
+      margin-bottom: 9px;
+    }
+
+    .feed p {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .primary-btn {
+      display: inline-block;
+      background: var(--blue);
+      color: white;
+      text-decoration: none;
+      padding: 14px 22px;
+      min-height: 48px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    footer {
+      background: var(--ink);
+      color: white;
+      text-align: center;
+      padding: 25px 15px;
+      font-size: 12px;
+      line-height: 2;
+    }
+
+    footer a {
+      color: var(--yellow);
+      text-decoration: none;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: white;
+      border-top: 1px solid #ddd;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 4px;
+      z-index: 20;
+    }
+
+    .bottom-nav a {
+      text-align: center;
+      color: #555;
+      text-decoration: none;
+      font-size: 10px;
+      font-weight: 600;
+      min-width: 48px;
+    }
+
+    .bottom-nav span {
+      display: block;
+      font-size: 20px;
+      margin-bottom: 3px;
+    }
+
+    @media (min-width: 650px) {
+      .categories {
+        grid-template-columns: repeat(6, 1fr);
+      }
+
+      main {
+        padding-top: 30px;
+      }
+    }
   </style>
 </head>
+
 <body>
-  <header>Eswa<span>Trade</span></header>
-  <main>
-    <p id="welcome">Welcome to Eswatini Market</p>
-    <button id="authBtn" class="light">Sign in</button>
-    <button onclick="location.href='listings.html'">Events</button>
-    <button onclick="location.href='listings.html'">Jobs</button>
-    <button onclick="location.href='listings.html'">Services</button>
-    <button onclick="location.href='listings.html'">Products</button>
-  </main>
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, onAuthStateChanged, signOut }
-      from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { firebaseConfig } from "./firebase-config.js";
 
-    const auth = getAuth(initializeApp(firebaseConfig));
-    const btn = document.getElementById("authBtn");
-    const welcome = document.getElementById("welcome");
+<header>
+  <div class="top">
+    <div class="logo">ESWA<span>TRADE</span></div>
+    <a class="account" href="signin.html">Sign in</a>
+  </div>
+</header>
 
-    onAuthStateChanged(auth, (user) => {
-      if (user) {
-        welcome.textContent = "Signed in as " + user.email;
-        btn.textContent = "Sign out";
-        btn.onclick = () => signOut(auth);
-      } else {
-        welcome.textContent = "Welcome to Eswatini Market";
-        btn.textContent = "Sign in";
-        btn.onclick = () => { location.href = "signin.html"; };
+<section class="hero">
+  <h1>Discover. Connect. <span>Trade.</span></h1>
+  <p>
+    Your marketplace in Eswatini.
+    Find products, jobs, events, services and businesses
+    all in one place.
+  </p>
+
+  <form class="search" id="searchForm">
+    <input id="searchInput" type="search"
+      placeholder="What are you looking for?"
+      aria-label="Search marketplace">
+    <button type="submit">Search</button>
+  </form>
+</section>
+
+<main>
+
+  <h2 class="section-title">Explore categories</h2>
+
+  <section class="categories">
+
+    <a class="category" href="listings.html?category=Products">
+      <span class="emoji">🛍️</span>Products
+    </a>
+
+    <a class="category" href="listings.html?category=Jobs">
+      <span class="emoji">💼</span>Jobs
+    </a>
+
+    <a class="category" href="listings.html?category=Careers">
+      <span class="emoji">🎓</span>Careers
+    </a>
+
+    <a class="category" href="listings.html?category=Services">
+      <span class="emoji">🛠️</span>Services
+    </a>
+
+    <a class="category" href="listings.html?category=Events">
+      <span class="emoji">🎉</span>Events
+    </a>
+
+    <a class="category" href="listings.html?category=Businesses">
+      <span class="emoji">🏢</span>Businesses
+    </a>
+
+    <a class="category" href="listings.html?category=Schools">
+      <span class="emoji">🏫</span>Schools
+    </a>
+
+    <a class="category" href="listings.html?category=Organisations">
+      <span class="emoji">🤝</span>Organisations
+    </a>
+
+    <a class="category" href="listings.html?category=Other">
+      <span class="emoji">🌍</span>Discover
+    </a>
+
+  </section>
+
+  <section class="location">
+    <label for="town">Find opportunities near you</label>
+    <select id="town">
+      <option value="">All Eswatini</option>
+      <option>Mbabane</option>
+      <option>Manzini</option>
+      <option>Matsapha</option>
+      <option>Ezulwini</option>
+      <option>Lobamba</option>
+      <option>Siteki</option>
+      <option>Big Bend</option>
+      <option>Nhlangano</option>
+      <option>Hlatikulu</option>
+      <option>Pigg's Peak</option>
+      <option>Malkerns</option>
+    </select>
+  </section>
+
+  <h2 class="section-title">Latest opportunities</h2>
+
+  <section class="feed">
+    <div class="empty-icon">📭</div>
+    <h3>Welcome to EswaTrade!</h3>
+    <p>
+      New opportunities will appear here when
+      people and businesses start publishing listings.
+      Be among the first to join our marketplace.
+    </p>
+    <a href="signin.html" class="primary-btn">Join EswaTrade</a>
+  </section>
+
+</main>
+
+<footer>
+  <div class="logo">ESWA<span>TRADE</span></div>
+  <p>Connecting emaSwati. Empowering opportunities.</p>
+  <p>Eswatini 🇸🇿 | Currency: E (Lilangeni)</p>
+  <p>Created by Siphosemusa Praise</p>
+  <p>© 2026 EswaTrade. All rights reserved.</p>
+</footer>
+
+<nav class="bottom-nav">
+  <a href="index.html"><span>🏠</span>Home</a>
+  <a href="listings.html"><span>🔎</span>Explore</a>
+  <a href="signin.html"><span>➕</span>Post</a>
+  <a href="profile.html"><span>👤</span>Profile</a>
+</nav>
+
+<script>
+  document.getElementById("searchForm")
+    .addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const search = document.getElementById("searchInput").value.trim();
+
+      if (!search) {
+        alert("Please enter what you are looking for.");
+        return;
       }
+
+      window.location.href =
+        "listings.html?search=" + encodeURIComponent(search);
     });
-  </script>
+
+  document.getElementById("town")
+    .addEventListener("change", function() {
+      const town = this.value;
+
+      window.location.href =
+        "listings.html?town=" + encodeURIComponent(town);
+    });
+</script>
+
 </body>
 </html>
