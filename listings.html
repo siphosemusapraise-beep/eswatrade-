@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EswaTrade | Listings</title><link rel="stylesheet" href="style.css"></head><body>
+<main>
+<h1>Listings</h1>
+<input id="q" placeholder="Search">
+<select id="cat"><option value="">All categories</option><option>Items</option><option>Events</option><option>Services</option><option>Jobs</option><option>Adverts</option></select>
+<div id="list">Loading…</div>
+</main>
+<script type="module">
+import { auth, db, A, F, $, card, esc } from "./app.js";
+let docs = [], user = null;
+async function show() {
+  const q = $("#q").value.toLowerCase(), c = $("#cat").value;
+  const found = docs.filter(d => { const l = d.data(); return (!c || l.category === c) && (l.title + " " + l.description).toLowerCase().includes(q); });
+  $("#list").innerHTML = found.map(d => card(d, user ? `<button data-seller="${esc(d.data().seller)}">Contact on WhatsApp</button>` : `<a class="btn" href="signin.html">Sign in to contact</a>`)).join("") || "Nothing found.";
+}
+$("#q").oninput = $("#cat").onchange = show;
+$("#list").onclick = async e => {
+  const id = e.target.dataset.seller;
+  if (!id) return;
+  const u = await F.getDoc(F.doc(db, "users", id));
+  let p = (u.data()?.phone || "").replace(/\D/g, "");
+  if (p.length === 8) p = "268" + p;
+  p ? location.href = "https://wa.me/" + p : alert("This seller has no phone number.");
+};
+A.onAuthStateChanged(auth, u => { user = u; show(); });
+try {
+  docs = (await F.getDocs(F.query(F.collection(db, "listings"), F.orderBy("created", "desc"), F.limit(50)))).docs;
+  show();
+} catch (e) { $("#list").textContent = e.message; }
+</script></body></html>
